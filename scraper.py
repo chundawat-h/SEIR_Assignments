@@ -3,14 +3,18 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
-if len(sys.argv)!= 2:
-    print("unable to fetchh")
+if len(sys.argv) != 2:
+    print("usage: python3 scraper.py <hostname-or-url>")
     sys.exit(1)
 
-url = sys.argv[1]
+raw = sys.argv[1].strip()
+if not raw.startswith("http://") and not raw.startswith("https://"):
+    url = "https://" + raw
+else:
+    url = raw
 
 try:
-    response = requests.get(url,timeout=15)
+    response = requests.get(url, timeout=15)
 except Exception as e:
     print(e)
     sys.exit(1)
@@ -45,5 +49,5 @@ for a in soup.find_all("a",href = True):
 print("title:"+title)
 print("body of url:"+ bodyText)
 print("links in this psage :")
-for link in sorted(links1):
+for link in sorted(links):
     print(link)
