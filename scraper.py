@@ -18,7 +18,6 @@ except Exception as e:
 soup = BeautifulSoup(response.text, "html.parser")
 
 #1 page titles
-
 title = "" 
 
 if soup.title and soup.title.string:
